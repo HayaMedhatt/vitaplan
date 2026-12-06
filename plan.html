@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Your health plan | Vitaplan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="blog">
+  <header class="topbar"><span class="brand">Vitaplan</span></header>
+  <noscript><p class="noscript">This page needs JavaScript to show your plan. Please turn it on in your browser.</p></noscript>
+
+  <div id="missing" class="empty" hidden>
+    <h1 class="display">This plan link is incomplete</h1>
+    <p class="lede">The link was cut off or changed. Ask your coach to send the QR code or the link again.</p>
+  </div>
+
+  <div id="plan" hidden>
+    <section class="blog-hero">
+      <div>
+        <h1 id="hero-title"></h1>
+        <p class="lede" id="hero-summary"></p>
+        <p class="goalline" id="hero-goal"></p>
+      </div>
+      <div class="gauge-card gauge--intro" id="gauge" data-cat="">
+        <p class="gauge-label">Your BMI</p>
+        <p class="gauge-value" id="g-bmi"></p>
+        <p class="gauge-cat" id="g-cat"></p>
+        <div class="gauge">
+          <div class="marker" id="g-marker" style="--pos:0%"><b id="g-marker-text"></b></div>
+          <div class="track">
+            <span class="z-under"></span><span class="z-norm"></span><span class="z-over"></span><span class="z-obese"></span>
+          </div>
+          <div class="ticks" aria-hidden="true">
+            <span style="left:14%">18.5</span><span style="left:40%">25</span><span style="left:60%">30</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Your numbers</h2>
+      <p class="sub">Calculated from your age, height, weight and activity level.</p>
+      <div class="numbers">
+        <div class="num num--lead"><div class="v" id="n-target"></div><div class="l">kcal a day</div><div class="u" id="n-target-note"></div></div>
+        <div class="num"><div class="v" id="n-maint"></div><div class="l">kcal a day</div><div class="u">Maintenance level</div></div>
+        <div class="num"><div class="v" id="n-water"></div><div class="l">litres of water</div><div class="u">Daily minimum</div></div>
+        <div class="num"><div class="v" id="n-range"></div><div class="l">kg</div><div class="u">Healthy range for your height</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Your daily plate</h2>
+      <p class="sub" id="plate-sub"></p>
+      <div class="macrobar" id="macrobar" role="img"></div>
+      <div class="macro-legend" id="macro-legend"></div>
+    </section>
+
+    <section class="section">
+      <h2>Spread it across the day</h2>
+      <p class="sub">A simple split that keeps your energy steady.</p>
+      <div id="meals"></div>
+    </section>
+
+    <section class="section" id="tips-section" data-cat="">
+      <h2>Habits that fit your goal</h2>
+      <p class="sub">Small changes you can start this week.</p>
+      <ul class="tips" id="tips"></ul>
+    </section>
+
+    <section class="section">
+      <h2>Keep this page</h2>
+      <div class="share">
+        <img id="qr" alt="QR code for this page" width="160" height="160">
+        <div>
+          <p class="fineprint" id="created"></p>
+          <div class="plan-actions noprint">
+            <button class="btn" id="save-pdf" type="button">Save as PDF</button>
+            <button class="btn btn--ghost" id="save-qr" type="button">Download QR</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="fineprint">This plan uses standard formulas (BMI and Mifflin-St Jeor) and is general guidance, not medical advice. Check with a doctor or dietitian before making big changes to how you eat or exercise.</p>
+  </div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/calc.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/plan.js"></script>
+</body>
+</html>

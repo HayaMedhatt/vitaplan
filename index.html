@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitaplan: a personal health plan, one scan away</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar"><a class="brand" href="./">Vitaplan</a></header>
+
+  <noscript><p class="noscript">Vitaplan needs JavaScript to calculate plans. Please turn it on in your browser.</p></noscript>
+
+  <main class="split">
+    <section class="col-main">
+
+      <div id="intake">
+        <h1 class="display">A personal health plan, one scan away</h1>
+        <p class="lede">Enter a customer's details. Vitaplan works out their BMI and daily calories, builds a private page for them, and gives you a QR code and a WhatsApp message to send.</p>
+
+        <form id="plan-form" class="form" novalidate>
+          <div class="field">
+            <label for="name">Customer name</label>
+            <input id="name" name="name" autocomplete="off" placeholder="Salma Hassan" required>
+            <p class="err" data-err="name"></p>
+          </div>
+
+          <div class="field">
+            <label for="phone">WhatsApp number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="off" placeholder="+20 100 123 4567" required>
+            <small>Include the country code, or start with 0 for a local number.</small>
+            <p class="err" data-err="phone"></p>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="age">Age</label>
+              <input id="age" name="age" type="number" inputmode="numeric" min="18" max="100" placeholder="28" required>
+              <p class="err" data-err="age"></p>
+            </div>
+            <div class="field">
+              <span class="legend" id="gender-label">Gender</span>
+              <div class="seg" role="radiogroup" aria-labelledby="gender-label">
+                <input type="radio" id="g-female" name="gender" value="female" checked>
+                <label for="g-female">Female</label>
+                <input type="radio" id="g-male" name="gender" value="male">
+                <label for="g-male">Male</label>
+              </div>
+              <p class="err" data-err="gender"></p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="height">Height (cm)</label>
+              <input id="height" name="height" type="number" inputmode="decimal" step="0.1" placeholder="165" required>
+              <p class="err" data-err="height"></p>
+            </div>
+            <div class="field">
+              <label for="weight">Weight (kg)</label>
+              <input id="weight" name="weight" type="number" inputmode="decimal" step="0.1" placeholder="62" required>
+              <p class="err" data-err="weight"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="activity">Activity level</label>
+            <select id="activity" name="activity"></select>
+            <p class="err" data-err="activity"></p>
+          </div>
+
+          <button class="btn" id="submit" type="submit">Create plan and QR code</button>
+        </form>
+      </div>
+
+      <div id="result" class="result" hidden>
+        <h1 class="display" id="result-title">Plan ready</h1>
+        <p class="lede">Scan the code to open the private page, or send it to the customer on WhatsApp.</p>
+        <p class="status status--warn" id="result-warning" hidden></p>
+        <img class="qr" id="result-qr" alt="QR code that opens the customer's personal page" width="230" height="230">
+        <div class="linkrow">
+          <a id="result-link" class="qr-link" href="#" target="_blank" rel="noopener">Open the personal page</a>
+          <button class="btn btn--ghost btn--small" id="result-copy" type="button">Copy link</button>
+        </div>
+        <p class="status status--info" id="result-wa-hint"></p>
+        <div class="actions">
+          <a class="btn" id="result-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button class="btn btn--ghost" id="result-share" type="button" hidden>Share QR image</button>
+          <button class="btn btn--ghost" id="result-download" type="button">Download QR</button>
+          <button class="btn btn--ghost" id="result-reset" type="button">Add another customer</button>
+        </div>
+      </div>
+
+    </section>
+
+    <aside class="col-gauge" aria-label="Live BMI preview">
+      <div class="gauge-card" id="gauge" data-cat="">
+        <p class="gauge-label">Body mass index</p>
+        <p class="gauge-value" id="g-bmi">&ndash;</p>
+        <p class="gauge-cat" id="g-cat">Add height and weight</p>
+
+        <div class="gauge">
+          <div class="marker is-hidden" id="g-marker" style="--pos:0%"><b id="g-marker-text"></b></div>
+          <div class="track">
+            <span class="z-under"></span><span class="z-norm"></span><span class="z-over"></span><span class="z-obese"></span>
+          </div>
+          <div class="ticks" aria-hidden="true">
+            <span style="left:14%">18.5</span><span style="left:40%">25</span><span style="left:60%">30</span>
+          </div>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Daily target</dt><dd id="g-target">&ndash;</dd></div>
+          <div><dt>Maintenance</dt><dd id="g-maint">&ndash;</dd></div>
+          <div><dt>Goal</dt><dd id="g-goal">&ndash;</dd></div>
+        </dl>
+        <p class="hint">Live preview. Nothing is stored anywhere; the plan lives inside the QR code.</p>
+      </div>
+    </aside>
+  </main>
+</div>
+<script src="js/config.js"></script>
+<script src="js/calc.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
